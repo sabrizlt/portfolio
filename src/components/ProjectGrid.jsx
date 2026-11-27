@@ -94,7 +94,7 @@ function Project({ project, index, number }) {
           <p className="mt-6 text-sm text-paper/80">{project.tags.join("  /  ")}</p>
           <span className="mt-8 inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.08em]">
             <span className="link-line pb-1">{project.cta}</span>
-            <span className="text-signal transition-transform duration-300 group-hover:translate-x-1" aria-hidden>↗</span>
+            <span className="go" aria-hidden />
           </span>
         </ScrollReveal>
       </a>

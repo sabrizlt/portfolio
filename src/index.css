@@ -487,3 +487,49 @@ html.intro-on .hero-fade {
 .fill-words .fw {
   color: rgba(138, 141, 147, 0.35);
 }
+
+/* Segno "vai": una linea che si allunga verso un quadratino rosso, al posto delle frecce. */
+.go {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.go::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.go::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--color-signal);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .go::before,
+.btn:hover .go::before {
+  width: 30px;
+  opacity: 1;
+}
+
+.group:hover .go::after,
+.btn:hover .go::after {
+  transform: rotate(45deg);
+}
+
+.go-lg::before { width: 22px; }
+.go-lg::after { width: 9px; height: 9px; }
+.group:hover .go-lg::before { width: 44px; }
+
+.go-light::after { background: currentColor; }
+
+/* Torna su: lo stesso segno in verticale */
+.go-up { flex-direction: column-reverse; }
+.go-up::before { width: 1px; height: 10px; }
+.group:hover .go-up::before { width: 1px; height: 18px; }

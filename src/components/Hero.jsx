@@ -54,7 +54,7 @@ export default function Hero() {
           </p>
           <div className="md:col-span-6 flex flex-wrap gap-3 md:justify-end">
             <a href="#contatti" className="btn btn-primary">
-              Parliamo del tuo progetto <span className="arrow" aria-hidden>→</span>
+              Parliamo del tuo progetto <span className="go go-light" aria-hidden />
             </a>
             <CVButton className="btn btn-ghost" />
           </div>
