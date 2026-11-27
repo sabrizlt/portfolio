@@ -10,6 +10,7 @@ const projects = [
     desc: "Il negozio online di un'attività norvegese che vende basi pizza, impasti pronti e prodotti artigianali, dal catalogo alla gestione degli ordini.",
     tags: ["WordPress", "WooCommerce"],
     link: "https://scrocchia80.no",
+    cta: "Visita il sito",
     image: "projects/scrocchia.jpg",
   },
   {
@@ -18,7 +19,17 @@ const projects = [
     desc: "Prenotazioni online per una barberia: il cliente sceglie operatore, servizio, data e orario in pochi passaggi.",
     tags: ["React", "Java Spring Boot", "PostgreSQL"],
     link: "https://appointment-geb.com",
+    cta: "Visita il sito",
     image: "projects/appointment.jpg",
+  },
+  {
+    title: "Glass Organizer",
+    category: "App per Mac · Progetto personale",
+    desc: "Tiene in ordine la scrivania del Mac: trascini file e cartelle in pannelli di vetro e la scrivania resta pulita. Con widget per note, cose da fare, appunti copiati, calendario, meteo e stato del Mac.",
+    tags: ["Swift", "SwiftUI", "macOS"],
+    link: "https://github.com/sabrizlt/glass-organizer",
+    cta: "Codice su GitHub",
+    image: "projects/glass-organizer.jpg",
   },
   {
     title: "Love Quotes",
@@ -26,6 +37,7 @@ const projects = [
     desc: "La casa online di un digital creator con una grande community Instagram di aforismi: libro, negozio e contenuti del brand.",
     tags: ["WordPress", "CSS su misura"],
     link: "https://love-quotes.com",
+    cta: "Visita il sito",
     image: "projects/love-quotes.jpg",
   },
   {
@@ -34,72 +46,68 @@ const projects = [
     desc: "Il sito di un'accademia di arti marziali: corsi e orari, storia della scuola e richiesta della prova gratuita.",
     tags: ["WordPress"],
     link: "https://sakura-academy-biella.it",
+    cta: "Visita il sito",
     image: "projects/sakura.jpg",
-  },
-  {
-    title: "Glass Organizer",
-    category: "App per Mac · Progetto personale",
-    desc: "Un'app che tiene in ordine la scrivania del Mac: trascini file e cartelle in pannelli di vetro in stile Liquid Glass e la scrivania resta pulita. Aggiunge widget per note, cose da fare, appunti copiati, calendario, meteo e stato del Mac.",
-    tags: ["Swift", "SwiftUI", "macOS"],
-    link: "https://github.com/sabrizlt/glass-organizer",
-    image: "projects/glass-organizer.jpg",
   },
 ];
 
+function Project({ project, index }) {
+  const flip = index % 2 === 1;
+  return (
+    <ScrollReveal as="article" className="border-t border-line py-10 md:py-16">
+      <a
+        href={project.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group grid gap-8 md:grid-cols-12 md:gap-12 md:items-center"
+      >
+        <div className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
+          <div className="relative aspect-[16/10] overflow-hidden border border-line bg-white/[0.02]">
+            <img
+              src={base + project.image}
+              alt={`${project.title}, anteprima`}
+              loading="lazy"
+              className="w-full h-full object-cover object-top grayscale-[35%] transition duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
+            />
+            <span className="absolute left-0 bottom-0 h-[3px] w-0 bg-signal transition-all duration-700 ease-out group-hover:w-full" aria-hidden />
+          </div>
+        </div>
+
+        <div className={`md:col-span-5 ${flip ? "md:order-1" : ""}`}>
+          <div className="flex items-baseline justify-between gap-4">
+            <span className="label">{project.category}</span>
+            <span className="text-sm tabular-nums text-steel/70">{String(index + 1).padStart(2, "0")}</span>
+          </div>
+          <h3 className="mt-4 text-3xl md:text-5xl font-semibold tracking-[-0.03em]">{project.title}</h3>
+          <p className="mt-5 text-steel text-lg leading-relaxed">{project.desc}</p>
+          <p className="mt-6 text-sm text-paper/80">{project.tags.join("  /  ")}</p>
+          <span className="mt-8 inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.08em]">
+            <span className="link-line pb-1">{project.cta}</span>
+            <span className="text-signal transition-transform duration-300 group-hover:translate-x-1" aria-hidden>↗</span>
+          </span>
+        </div>
+      </a>
+    </ScrollReveal>
+  );
+}
+
 export default function ProjectGrid() {
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {projects.map((project, i) => (
-          <ScrollReveal key={project.title} delay={(i % 2) * 90}>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass group block h-full rounded-[2rem] p-3 transition-transform duration-500 hover:-translate-y-1.5"
-            >
-              <div className="aspect-[16/10] overflow-hidden rounded-[1.4rem]">
-                <img
-                  src={base + project.image}
-                  alt={`Il sito ${project.title}`}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                />
-              </div>
-              <div className="p-5 md:p-6">
-                <p className="text-sm text-faint">{project.category}</p>
-                <h3 className="mt-1.5 text-2xl font-semibold tracking-tight">
-                  {project.title}
-                  <span aria-hidden className="inline-block ml-2 text-faint transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                </h3>
-                <p className="mt-3 text-muted leading-relaxed">{project.desc}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="glass-pill px-3 py-1 rounded-full text-xs">{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </a>
-          </ScrollReveal>
-        ))}
-      </div>
+    <div>
+      {projects.map((project, i) => (
+        <Project key={project.title} project={project} index={i} />
+      ))}
 
-      <ScrollReveal>
-        <div className="glass rounded-[2rem] p-8 md:flex md:items-baseline md:justify-between gap-12">
-          <div className="md:w-1/3 shrink-0">
-            <p className="text-sm text-faint">Software aziendale</p>
-            <h3 className="mt-1.5 text-2xl font-semibold tracking-tight">Applicativi interni</h3>
-          </div>
-          <div className="mt-3 md:mt-0">
-            <p className="text-muted leading-relaxed">
-              Sviluppo e manutenzione di applicativi interni: flussi di dati, API JSON e database relazionali. Il codice è proprietario, quindi non è pubblico.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {["React", "PHP", "SQL"].map((tag) => (
-                <span key={tag} className="glass-pill px-3 py-1 rounded-full text-xs">{tag}</span>
-              ))}
-            </div>
-          </div>
+      <ScrollReveal className="border-t border-line py-10 md:py-14 grid gap-6 md:grid-cols-12 md:gap-12">
+        <div className="md:col-span-7">
+          <span className="label">Software aziendale · Codice proprietario</span>
+          <h3 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight">Applicativi interni</h3>
+        </div>
+        <div className="md:col-span-5">
+          <p className="text-steel text-lg leading-relaxed">
+            Sviluppo e manutenzione di applicativi interni: flussi di dati, API JSON e database relazionali. Il codice non è pubblico.
+          </p>
+          <p className="mt-5 text-sm text-paper/80">React  /  PHP  /  SQL</p>
         </div>
       </ScrollReveal>
     </div>

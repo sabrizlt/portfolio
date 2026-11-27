@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const links = [
   { id: "progetti", label: "Progetti" },
@@ -7,13 +7,15 @@ const links = [
   { id: "contatti", label: "Contatti" },
 ];
 
-/* Barra sospesa in alto, su computer e sul telefono. */
 export default function Navbar() {
   const [active, setActive] = useState(null);
-  const [indicator, setIndicator] = useState(null);
-  const refs = useRef({});
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -27,46 +29,36 @@ export default function Navbar() {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
     });
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer.disconnect();
+    };
   }, []);
 
-  useEffect(() => {
-    const place = () => {
-      const node = refs.current[active];
-      setIndicator(node ? { left: node.offsetLeft, width: node.offsetWidth } : null);
-    };
-    place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [active]);
-
   return (
-    <nav className="fixed z-50 left-1/2 -translate-x-1/2 top-3 md:top-5">
-      <div className="glass rounded-full p-1.5 flex items-center gap-1 w-max">
-        <a href="#top" className="hidden md:block px-4 font-semibold tracking-tight">
-          Sabri
+    <nav
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled ? "bg-ink/90 backdrop-blur-md border-b border-line" : "border-b border-transparent"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-3 font-semibold tracking-tight">
+          <span className="w-2.5 h-2.5 bg-signal" aria-hidden />
+          Sabri Zaltni
         </a>
-        <div className="relative flex">
-          <span
-            aria-hidden
-            className="glass-pill absolute top-0 bottom-0 rounded-full"
-            style={{
-              left: indicator?.left ?? 0,
-              width: indicator?.width ?? 0,
-              opacity: indicator ? 1 : 0,
-              transition: "left 0.5s cubic-bezier(0.3, 1.3, 0.5, 1), width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.3s",
-            }}
-          />
-          {links.map(({ id, label }) => (
+        <div className="flex items-center gap-5 md:gap-9">
+          {links.map(({ id, label }, i) => (
             <a
               key={id}
-              ref={(node) => (refs.current[id] = node)}
               href={`#${id}`}
               aria-current={active === id ? "true" : undefined}
-              className={`relative px-3 md:px-4 py-2 text-sm rounded-full transition-colors ${
-                active === id ? "text-paper" : "text-muted hover:text-paper"
+              className={`text-sm transition-colors ${active === id ? "text-paper" : "text-steel hover:text-paper"} ${
+                id === "contatti" ? "" : "hidden sm:inline"
               }`}
             >
+              <span className={`hidden md:inline mr-1.5 text-xs ${active === id ? "text-signal" : "text-steel/60"}`}>
+                0{i + 1}
+              </span>
               {label}
             </a>
           ))}

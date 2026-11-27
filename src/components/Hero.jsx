@@ -1,112 +1,66 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import CVButton from "./CVButton";
 
-const contactClass = "button-solid inline-block px-7 py-3.5 rounded-full font-medium";
-const cvClass = "glass glass-button inline-block px-7 py-3.5 rounded-full font-medium disabled:opacity-60";
-const ZOOM = 1.15;
+const lines = ["Siti e app su misura", "per far crescere", "la tua attività."];
 
-/* Il testo del titolo: la lente ne mostra una seconda copia, ingrandita. */
-function HeroCopy({ clone = false }) {
-  return (
-    <div className="px-6 pt-44 pb-28 md:pt-56 md:pb-40 text-center" aria-hidden={clone || undefined}>
-      <p className="text-base md:text-lg text-muted">Sabri Zaltni · Full-Stack Developer</p>
-      <h1 className="mt-6 mx-auto max-w-5xl text-5xl md:text-8xl font-semibold tracking-[-0.04em] leading-[1.02]">
-        Siti e app su misura per far crescere la tua attività.
-      </h1>
-      <p className="mt-8 mx-auto max-w-2xl text-lg md:text-2xl text-muted leading-snug">
-        Trasformo idee in prodotti concreti, curati nei dettagli e semplici da usare.
-      </p>
-      <div className="mt-11 flex flex-wrap justify-center gap-3">
-        {clone ? (
-          <>
-            <span className={contactClass}>Parliamo del tuo progetto</span>
-            <span className={cvClass}>Scarica il CV</span>
-          </>
-        ) : (
-          <>
-            <a href="#contatti" className={contactClass}>Parliamo del tuo progetto</a>
-            <CVButton className={cvClass} />
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
+const facts = [
+  { value: "2022", label: "Sviluppo software dal" },
+  { value: "6+", label: "Progetti consegnati" },
+  { value: "Da remoto", label: "Clienti in Italia e all'estero" },
+];
 
 export default function Hero() {
-  const hero = useRef(null);
-  const lens = useRef(null);
-  const shadow = useRef(null);
-  const inner = useRef(null);
-  // Sul telefono niente lente: coprirebbe il titolo e non c'è un puntatore da seguire.
-  const [enabled] = useState(() => window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches);
-
-  useEffect(() => {
-    if (!enabled) return;
-    const node = hero.current;
-    let pointer = null;
-    let lastMove = 0;
-    let x = node.offsetWidth * 0.68;
-    let y = node.offsetHeight * 0.42;
-    let frame = 0;
-    let visible = true;
-
-    const onMove = (event) => {
-      const box = node.getBoundingClientRect();
-      pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
-      lastMove = performance.now();
-    };
-
-    const tick = (now) => {
-      const width = node.offsetWidth;
-      const height = node.offsetHeight;
-      const radius = lens.current.offsetWidth / 2;
-      // Senza puntatore la lente scivola da sola sul titolo.
-      const idle = !pointer || now - lastMove > 2500;
-      const targetX = idle ? width * (0.5 + 0.3 * Math.sin(now / 4300)) : pointer.x;
-      const targetY = idle ? height * (0.46 + 0.1 * Math.sin(now / 2900)) : pointer.y;
-      x += (targetX - x) * (idle ? 0.02 : 0.12);
-      y += (targetY - y) * (idle ? 0.02 : 0.12);
-
-      const place = `translate3d(${x - radius}px, ${y - radius}px, 0)`;
-      lens.current.style.transform = place;
-      shadow.current.style.transform = place;
-      inner.current.style.width = `${width}px`;
-      inner.current.style.transformOrigin = `${x}px ${y}px`;
-      inner.current.style.transform = `translate3d(${radius - x}px, ${radius - y}px, 0) scale(${ZOOM})`;
-      if (visible) frame = requestAnimationFrame(tick);
-    };
-
-    // Fuori dallo schermo si ferma: niente lavoro inutile.
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      cancelAnimationFrame(frame);
-      if (visible) frame = requestAnimationFrame(tick);
-    });
-    observer.observe(node);
-    node.addEventListener("pointermove", onMove, { passive: true });
-
-    return () => {
-      visible = false;
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      node.removeEventListener("pointermove", onMove);
-    };
-  }, [enabled]);
-
   return (
-    <section ref={hero} className="relative overflow-hidden">
-      <HeroCopy />
-      {enabled && (
-        <>
-          <div ref={shadow} className="lens-shadow" />
-          <div ref={lens} className="lens">
-            <div ref={inner} className="absolute top-0 left-0">
-              <HeroCopy clone />
-            </div>
+    <section className="relative overflow-hidden">
+      <div className="hero-grid absolute inset-0" aria-hidden />
+
+      <div className="relative max-w-7xl mx-auto px-5 md:px-10 pt-36 md:pt-48 pb-16 md:pb-24">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <span className="flex items-center gap-3 label text-paper!">
+            <span className="pulse" aria-hidden />
+            Disponibile per nuovi progetti
+          </span>
+          <span className="label">Full-Stack Developer · Comiso, Sicilia</span>
+        </div>
+
+        <h1 className="mt-10 text-[2.6rem] sm:text-6xl md:text-8xl lg:text-[7.5rem] font-semibold tracking-[-0.045em] leading-[0.98]">
+          {lines.map((line, i) => (
+            <span key={line} className="rise">
+              <span style={{ animationDelay: `${120 + i * 110}ms` }}>
+                {i === lines.length - 1 ? (
+                  <>
+                    {line.slice(0, -1)}
+                    <span className="text-signal">.</span>
+                  </>
+                ) : (
+                  line
+                )}
+              </span>
+            </span>
+          ))}
+        </h1>
+
+        <div className="mt-12 md:mt-16 grid gap-10 md:grid-cols-12 md:items-end">
+          <p className="md:col-span-6 text-lg md:text-xl text-steel leading-relaxed">
+            Sono Sabri, sviluppatore full-stack. Trasformo idee in prodotti concreti: siti, e-commerce, web app e app per Mac, curati nei dettagli e semplici da usare.
+          </p>
+          <div className="md:col-span-6 flex flex-wrap gap-3 md:justify-end">
+            <a href="#contatti" className="btn btn-primary">
+              Parliamo del tuo progetto <span className="arrow" aria-hidden>→</span>
+            </a>
+            <CVButton className="btn btn-ghost" />
           </div>
-        </>
-      )}
+        </div>
+
+        <dl className="mt-20 md:mt-28 grid grid-cols-1 sm:grid-cols-3 border-t border-line">
+          {facts.map((fact, i) => (
+            <div key={fact.label} className={`pt-6 pb-2 sm:pr-8 ${i > 0 ? "sm:pl-8 sm:border-l border-line" : ""}`}>
+              <dt className="label">{fact.label}</dt>
+              <dd className="mt-2 text-3xl md:text-4xl font-semibold tracking-tight">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
