@@ -10,6 +10,7 @@ import CustomCursor from "./components/CustomCursor";
 import Intro from "./components/Intro";
 import useScrollScene from "./components/useScrollScene";
 import Logo from "./components/Logo";
+import Arrow from "./components/Arrow";
 
 const services = ["Siti web", "E-commerce", "Web app", "App per Mac", "Gestionali", "API e database"];
 
@@ -87,7 +88,7 @@ function Social() {
               <span className="hidden md:block md:col-span-3 text-steel">{social.note}</span>
               <span className="col-span-4 md:col-span-3 flex items-center justify-end gap-4 text-steel group-hover:text-paper transition-colors">
                 <span className="hidden sm:inline">{social.handle}</span>
-                <span className="go" aria-hidden />
+                <Arrow className="text-signal w-6 h-6" />
               </span>
             </a>
           </ScrollReveal>
@@ -142,7 +143,7 @@ function Footer() {
       <div className="mt-16 md:mt-24 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-steel border-t border-line pt-6">
         <p>© 2026 Sabri Zaltni · Comiso, Sicilia</p>
         <a href="#top" className="group inline-flex items-center gap-2 hover:text-paper transition-colors">
-          Torna su <span className="go go-up" aria-hidden />
+          Torna su <Arrow up className="text-signal w-4 h-4" />
         </a>
       </div>
     </footer>
@@ -200,7 +201,7 @@ export default function App() {
             <div className="md:col-span-7 md:text-right">
               <a href="mailto:sabrizaltni@gmail.com" className="group inline-flex items-center gap-4 text-2xl sm:text-3xl md:text-5xl font-medium tracking-tight">
                 <span className="link-line pb-2">sabrizaltni@gmail.com</span>
-                <span className="go go-lg" aria-hidden />
+                <Arrow className="text-signal w-8 h-8 md:w-10 md:h-10" />
               </a>
               <p className="mt-4">
                 <a href="tel:+3933485575390" className="text-steel hover:text-paper transition-colors">+39 334 855 75390</a>

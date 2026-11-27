@@ -488,48 +488,28 @@ html.intro-on .hero-fade {
   color: rgba(138, 141, 147, 0.35);
 }
 
-/* Segno "vai": una linea che si allunga verso un quadratino rosso, al posto delle frecce. */
-.go {
-  display: inline-flex;
-  align-items: center;
+/* Freccia che esce e rientra al passaggio del mouse */
+.arrow-swap {
+  position: relative;
+  display: inline-block;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
-.go::before {
-  content: "";
-  width: 14px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
-  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+.arrow-swap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
-.go::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  background: var(--color-signal);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
+.arrow-swap svg:last-child { transform: translateX(-110%); }
+.group:hover .arrow-swap svg:first-child,
+.btn:hover .arrow-swap svg:first-child { transform: translateX(110%); }
+.group:hover .arrow-swap svg:last-child,
+.btn:hover .arrow-swap svg:last-child { transform: none; }
 
-.group:hover .go::before,
-.btn:hover .go::before {
-  width: 30px;
-  opacity: 1;
-}
-
-.group:hover .go::after,
-.btn:hover .go::after {
-  transform: rotate(45deg);
-}
-
-.go-lg::before { width: 22px; }
-.go-lg::after { width: 9px; height: 9px; }
-.group:hover .go-lg::before { width: 44px; }
-
-.go-light::after { background: currentColor; }
-
-/* Torna su: lo stesso segno in verticale */
-.go-up { flex-direction: column-reverse; }
-.go-up::before { width: 1px; height: 10px; }
-.group:hover .go-up::before { width: 1px; height: 18px; }
+.arrow-swap.is-up svg:last-child { transform: translateY(110%); }
+.group:hover .arrow-swap.is-up svg:first-child { transform: translateY(-110%); }
+.group:hover .arrow-swap.is-up svg:last-child { transform: none; }

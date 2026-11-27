@@ -1,4 +1,5 @@
 import React from "react";
+import Arrow from "./Arrow";
 import ScrollReveal from "./ScrollReveal";
 import { RevealImage, Line } from "./Reveal";
 
@@ -94,7 +95,7 @@ function Project({ project, index, number }) {
           <p className="mt-6 text-sm text-paper/80">{project.tags.join("  /  ")}</p>
           <span className="mt-8 inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.08em]">
             <span className="link-line pb-1">{project.cta}</span>
-            <span className="go" aria-hidden />
+            <Arrow className="text-signal w-5 h-5" />
           </span>
         </ScrollReveal>
       </a>

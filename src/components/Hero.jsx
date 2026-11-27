@@ -1,4 +1,5 @@
 import React from "react";
+import Arrow from "./Arrow";
 import CVButton from "./CVButton";
 import useScrollScene from "./useScrollScene";
 
@@ -54,7 +55,7 @@ export default function Hero() {
           </p>
           <div className="md:col-span-6 flex flex-wrap gap-3 md:justify-end">
             <a href="#contatti" className="btn btn-primary">
-              Parliamo del tuo progetto <span className="go go-light" aria-hidden />
+              Parliamo del tuo progetto <Arrow className="w-4 h-4" />
             </a>
             <CVButton className="btn btn-ghost" />
           </div>
