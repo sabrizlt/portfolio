@@ -36,6 +36,14 @@ const projects = [
     link: "https://sakura-academy-biella.it",
     image: "projects/sakura.jpg",
   },
+  {
+    title: "Glass Organizer",
+    category: "App per Mac · Progetto personale",
+    desc: "Un'app che tiene in ordine la scrivania del Mac: trascini file e cartelle in pannelli di vetro in stile Liquid Glass e la scrivania resta pulita. Aggiunge widget per note, cose da fare, appunti copiati, calendario, meteo e stato del Mac.",
+    tags: ["Swift", "SwiftUI", "macOS"],
+    link: "https://github.com/sabrizlt/glass-organizer",
+    image: "projects/glass-organizer.jpg",
+  },
 ];
 
 export default function ProjectGrid() {
