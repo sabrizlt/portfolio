@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
+import Logo from "./Logo";
 
 const links = [
   { id: "progetti", label: "Progetti" },
   { id: "about", label: "Percorso" },
   { id: "technologie", label: "Tecnologie" },
+  { id: "social", label: "Social" },
   { id: "contatti", label: "Contatti" },
 ];
 
@@ -42,8 +44,8 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-3 font-semibold tracking-tight">
-          <span className="w-2.5 h-2.5 bg-signal" aria-hidden />
+        <a href="#top" className="group flex items-center gap-3 font-display font-semibold tracking-tight">
+          <Logo className="w-6 h-6 transition-transform duration-500 group-hover:rotate-90" />
           Sabri Zaltni
         </a>
         <div className="flex items-center gap-5 md:gap-9">

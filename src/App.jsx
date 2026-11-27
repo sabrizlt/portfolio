@@ -9,6 +9,7 @@ import Technologie from "./components/Technologie";
 import CustomCursor from "./components/CustomCursor";
 import Intro from "./components/Intro";
 import useScrollScene from "./components/useScrollScene";
+import Logo from "./components/Logo";
 
 const services = ["Siti web", "E-commerce", "Web app", "App per Mac", "Gestionali", "API e database"];
 
@@ -51,11 +52,105 @@ function Contatti({ children }) {
 }
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/sabrizlt" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/sabri-zaltni-704310270/" },
-  { label: "Instagram", href: "https://www.instagram.com/sabri.zlt/" },
-  { label: "Facebook", href: "https://www.facebook.com/sabri.zaltini/?locale=it_IT" },
+  { label: "GitHub", handle: "@sabrizlt", note: "Codice e progetti", href: "https://github.com/sabrizlt" },
+  { label: "LinkedIn", handle: "Sabri Zaltni", note: "Esperienze e lavoro", href: "https://www.linkedin.com/in/sabri-zaltni-704310270/" },
+  { label: "Instagram", handle: "@sabri.zlt", note: "Dietro le quinte", href: "https://www.instagram.com/sabri.zlt/" },
+  { label: "Facebook", handle: "sabri.zaltini", note: "Per restare in contatto", href: "https://www.facebook.com/sabri.zaltini/?locale=it_IT" },
 ];
+
+const pagine = [
+  { href: "#progetti", label: "Progetti" },
+  { href: "#about", label: "Percorso" },
+  { href: "#technologie", label: "Tecnologie" },
+  { href: "#social", label: "Social" },
+  { href: "#contatti", label: "Contatti" },
+];
+
+function Social() {
+  return (
+    <section id="social" className="py-20 md:py-32">
+      <SectionHeading index="04" label="Social" title="Seguimi mentre costruisco" accent="." />
+      <ul className="border-t border-line">
+        {socials.map((social, i) => (
+          <ScrollReveal as="li" key={social.label} delay={i * 80} className="border-b border-line">
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Apri"
+              className="social-row group grid grid-cols-12 items-center gap-4 py-6 md:py-8"
+            >
+              <span className="col-span-1 text-sm tabular-nums text-steel/70">0{i + 1}</span>
+              <span className="col-span-7 md:col-span-5 font-display text-3xl md:text-6xl font-semibold tracking-[-0.01em] transition-transform duration-500 group-hover:translate-x-3">
+                {social.label}
+              </span>
+              <span className="hidden md:block md:col-span-3 text-steel">{social.note}</span>
+              <span className="col-span-4 md:col-span-3 flex items-center justify-end gap-4 text-steel group-hover:text-paper transition-colors">
+                <span className="hidden sm:inline">{social.handle}</span>
+                <span className="text-signal text-2xl transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden>↗</span>
+              </span>
+            </a>
+          </ScrollReveal>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-line pt-16 md:pt-24 pb-8">
+      <div className="grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <a href="#top" className="group inline-flex items-center gap-3 font-display text-2xl font-semibold">
+            <Logo className="w-8 h-8 transition-transform duration-500 group-hover:rotate-90" />
+            Sabri Zaltni
+          </a>
+          <p className="mt-5 max-w-sm text-steel leading-relaxed">
+            Full-stack developer. Siti, e-commerce, web app e app per Mac, fatti su misura da Comiso per clienti in Italia e all'estero.
+          </p>
+        </div>
+        <nav className="md:col-span-2" aria-label="Pagina">
+          <p className="label">Pagina</p>
+          <ul className="mt-5 space-y-2.5">
+            {pagine.map((item) => (
+              <li key={item.href}><a href={item.href} className="link-line pb-0.5 hover:text-paper">{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div className="md:col-span-2">
+          <p className="label">Social</p>
+          <ul className="mt-5 space-y-2.5">
+            {socials.map((social) => (
+              <li key={social.label}>
+                <a href={social.href} target="_blank" rel="noopener noreferrer" className="link-line pb-0.5 hover:text-paper">{social.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="md:col-span-3">
+          <p className="label">Scrivimi</p>
+          <a href="mailto:sabrizaltni@gmail.com" className="mt-5 inline-block link-line pb-0.5 hover:text-paper">sabrizaltni@gmail.com</a>
+          <p className="mt-2.5 flex items-center gap-3 text-steel">
+            <span className="pulse" aria-hidden />
+            Disponibile per nuovi progetti
+          </p>
+        </div>
+      </div>
+
+      <p aria-hidden className="mt-20 md:mt-28 font-display font-semibold text-[16vw] md:text-[11.5rem] leading-[0.9] tracking-[-0.02em] text-steel/15 select-none whitespace-nowrap overflow-hidden">
+        Sabri Zaltni<span className="text-signal">.</span>
+      </p>
+
+      <div className="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-steel border-t border-line pt-6">
+        <p>© 2026 Sabri Zaltni · Comiso, Sicilia</p>
+        <a href="#top" className="group inline-flex items-center gap-2 hover:text-paper transition-colors">
+          Torna su <span className="text-signal transition-transform duration-300 group-hover:-translate-y-1" aria-hidden>↑</span>
+        </a>
+      </div>
+    </footer>
+  );
+}
 
 export default function App() {
   return (
@@ -83,10 +178,12 @@ export default function App() {
           <Technologie />
         </section>
 
+        <Social />
+
         <Contatti>
           <ScrollReveal>
             <div className="flex items-center gap-4 border-t border-line pt-5">
-              <span className="label text-signal!">04</span>
+              <span className="label text-signal!">05</span>
               <span className="label">Contatti</span>
             </div>
             <h2 data-cursor="Scrivimi" className="mt-10 text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-semibold tracking-[-0.02em] leading-[1.02]">
@@ -115,18 +212,7 @@ export default function App() {
           </ScrollReveal>
         </Contatti>
 
-        <footer className="border-t border-line py-8 flex flex-col sm:flex-row justify-between items-center gap-5 text-sm text-steel">
-          <p className="flex items-center gap-3">
-            <span className="w-2 h-2 bg-signal" aria-hidden />© 2026 Sabri Zaltni
-          </p>
-          <div className="flex flex-wrap justify-center gap-7">
-            {socials.map((social) => (
-              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="link-line pb-0.5 hover:text-paper">
-                {social.label}
-              </a>
-            ))}
-          </div>
-        </footer>
+        <Footer />
       </main>
     </div>
   );

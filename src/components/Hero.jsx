@@ -2,7 +2,7 @@ import React from "react";
 import CVButton from "./CVButton";
 import useScrollScene from "./useScrollScene";
 
-const lines = ["Siti e app su misura", "per far crescere", "la tua attività."];
+const lines = ["Siti e app su misura", "che lavorano", "per la tua attività."];
 
 const facts = [
   { value: "2022", label: "Sviluppo software dal" },
@@ -49,7 +49,8 @@ export default function Hero() {
 
         <div className="hero-fade mt-12 md:mt-16 grid gap-10 md:grid-cols-12 md:items-end" style={{ animationDelay: "550ms" }}>
           <p className="md:col-span-6 text-lg md:text-xl text-steel leading-relaxed">
-            Sono Sabri, sviluppatore full-stack. Trasformo idee in prodotti concreti: siti, e-commerce, web app e app per Mac, curati nei dettagli e semplici da usare.
+            Sono Sabri Zaltni, full-stack developer. Ascolto cosa ti serve, lo progetto con te e lo costruisco: siti, e-commerce, web app e app per Mac.{" "}
+            <span className="text-paper">Un solo referente, dall'idea alla messa online.</span>
           </p>
           <div className="md:col-span-6 flex flex-wrap gap-3 md:justify-end">
             <a href="#contatti" className="btn btn-primary">
