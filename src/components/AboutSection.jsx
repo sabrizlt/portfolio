@@ -1,5 +1,8 @@
 import React from "react";
 import ScrollReveal from "./ScrollReveal";
+import useScrollScene from "./useScrollScene";
+
+const claim = "Mi piace trasformare idee e necessità in soluzioni semplici, funzionali e curate nei dettagli.";
 
 const timeline = [
   { date: "Nov 2023 — oggi", role: "Full-Stack Developer", place: "Technoparts S.r.l.", detail: "Sviluppo e ottimizzazione di applicativi interni." },
@@ -8,11 +11,24 @@ const timeline = [
 ];
 
 export default function AboutSection() {
+  const ref = useScrollScene((root, gsap) => {
+    gsap.to(root.querySelectorAll(".fw"), {
+      color: "#ededee",
+      stagger: 0.1,
+      ease: "none",
+      scrollTrigger: { trigger: root.querySelector(".fill-words"), start: "top 85%", end: "bottom 45%", scrub: true },
+    });
+  });
+
   return (
-    <div className="grid gap-14 md:grid-cols-12 md:gap-12">
+    <div ref={ref} className="grid gap-14 md:grid-cols-12 md:gap-12">
       <ScrollReveal className="md:col-span-6 space-y-6 text-lg md:text-xl text-steel leading-relaxed">
-        <p className="text-paper text-2xl md:text-3xl leading-snug tracking-tight">
-          Mi piace trasformare idee e necessità in soluzioni semplici, funzionali e curate nei dettagli.
+        <p className="fill-words font-display text-paper text-2xl md:text-4xl leading-snug" aria-label={claim}>
+          {claim.split(" ").map((word, i) => (
+            <React.Fragment key={i}>
+              <span className="fw" aria-hidden>{word}</span>{" "}
+            </React.Fragment>
+          ))}
         </p>
         <p>
           Oggi lavoro alla Technoparts S.r.l., dove sviluppo applicativi interni. Nel tempo ho lavorato su applicazioni web e mobile, database, API e sistemi che richiedono una gestione attenta dei dati.

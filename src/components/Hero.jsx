@@ -1,5 +1,6 @@
 import React from "react";
 import CVButton from "./CVButton";
+import useScrollScene from "./useScrollScene";
 
 const lines = ["Siti e app su misura", "per far crescere", "la tua attività."];
 
@@ -10,8 +11,14 @@ const facts = [
 ];
 
 export default function Hero() {
+  const ref = useScrollScene((root, gsap) => {
+    const scroll = { trigger: root, start: "top top", end: "bottom top", scrub: true };
+    gsap.to(root.querySelector("h1"), { yPercent: -18, opacity: 0.2, ease: "none", scrollTrigger: scroll });
+    gsap.to(root.querySelector(".hero-grid"), { yPercent: 25, ease: "none", scrollTrigger: scroll });
+  });
+
   return (
-    <section className="relative overflow-hidden">
+    <section ref={ref} className="relative overflow-hidden">
       <div className="hero-grid absolute inset-0" aria-hidden />
 
       <div className="relative max-w-7xl mx-auto px-5 md:px-10 pt-36 md:pt-48 pb-16 md:pb-24">
@@ -23,7 +30,7 @@ export default function Hero() {
           <span className="label">Full-Stack Developer · Comiso, Sicilia</span>
         </div>
 
-        <h1 className="mt-10 text-[2.6rem] sm:text-6xl md:text-8xl lg:text-[7.5rem] font-semibold tracking-[-0.045em] leading-[0.98]">
+        <h1 className="mt-10 text-[2.6rem] sm:text-6xl md:text-8xl lg:text-[7.5rem] font-semibold tracking-[-0.02em] leading-[1.02]">
           {lines.map((line, i) => (
             <span key={line} className="rise">
               <span style={{ animationDelay: `${120 + i * 110}ms` }}>

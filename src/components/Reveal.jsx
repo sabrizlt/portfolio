@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 
-/* true quando l'elemento entra nello schermo (una volta sola). */
+/* true quando l'elemento è nello schermo: si rianima ogni volta che ci rientra. */
 export function useInView(threshold = 0.15) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
@@ -9,10 +9,7 @@ export function useInView(threshold = 0.15) {
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
+        setInView(entry.isIntersecting);
       },
       { threshold }
     );
@@ -29,13 +26,15 @@ export function RevealWords({ text, as: Tag = "h2", className = "", accent }) {
   return (
     <Tag ref={ref} className={`${className} ${inView ? "is-in" : ""}`} aria-label={text}>
       {words.map((word, i) => (
-        <span key={i} className="word" aria-hidden>
-          <span style={{ transitionDelay: `${i * 55}ms` }}>
-            {word}
-            {accent && i === words.length - 1 && <span className="text-signal">{accent}</span>}
+        <React.Fragment key={i}>
+          <span className="word" aria-hidden>
+            <span style={{ transitionDelay: `${i * 55}ms` }}>
+              {word}
+              {accent && i === words.length - 1 && <span className="text-signal">{accent}</span>}
+            </span>
           </span>
           {i < words.length - 1 && " "}
-        </span>
+        </React.Fragment>
       ))}
     </Tag>
   );
@@ -48,9 +47,18 @@ export function Line({ className = "" }) {
 }
 
 /* Immagine che si scopre dal basso, con un leggero parallasse mentre scorri. */
-export function RevealImage({ src, alt }) {
+export function RevealImage({ src, alt, video }) {
   const [ref, inView] = useInView(0.2);
   const img = useRef(null);
+  const clip = useRef(null);
+
+  // Il video gira solo quando la card è nello schermo.
+  useEffect(() => {
+    const v = clip.current;
+    if (!v) return;
+    if (inView) v.play().catch(() => {});
+    else v.pause();
+  }, [inView]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -77,6 +85,9 @@ export function RevealImage({ src, alt }) {
   return (
     <div ref={ref} className={`reveal-image ${inView ? "is-in" : ""}`}>
       <img ref={img} src={src} alt={alt} loading="lazy" />
+      {video && (
+        <video ref={clip} src={video} poster={src} muted loop playsInline preload="metadata" aria-label={alt} />
+      )}
     </div>
   );
 }

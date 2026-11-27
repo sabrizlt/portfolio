@@ -8,25 +8,46 @@ import SectionHeading from "./components/SectionHeading";
 import Technologie from "./components/Technologie";
 import CustomCursor from "./components/CustomCursor";
 import Intro from "./components/Intro";
+import useScrollScene from "./components/useScrollScene";
 
 const services = ["Siti web", "E-commerce", "Web app", "App per Mac", "Gestionali", "API e database"];
 
 function Marquee() {
   const row = [...services, ...services];
+  // Lo scroll spinge la fascia di lato, sopra lo scorrimento continuo.
+  const ref = useScrollScene((root, gsap) => {
+    gsap.fromTo(root.firstElementChild, { xPercent: 4 }, {
+      xPercent: -12,
+      ease: "none",
+      scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: 0.6 },
+    });
+  });
   return (
-    <div className="overflow-hidden border-y border-line py-6 md:py-8" aria-label={services.join(", ")}>
-      <div className="marquee" aria-hidden>
+    <div ref={ref} className="overflow-hidden border-y border-line py-6 md:py-8" aria-label={services.join(", ")}>
+      <div aria-hidden>
+      <div className="marquee">
         {[0, 1].map((copy) =>
           row.map((service, i) => (
             <span key={`${copy}-${i}`} className="flex items-center shrink-0">
-              <span className="outline-text text-4xl md:text-7xl font-semibold tracking-[-0.03em] px-6 md:px-10">{service}</span>
+              <span className="outline-text text-4xl md:text-7xl font-semibold tracking-[-0.01em] px-6 md:px-10">{service}</span>
               <span className="w-2 h-2 md:w-2.5 md:h-2.5 bg-signal shrink-0" />
             </span>
           ))
         )}
       </div>
+      </div>
     </div>
   );
+}
+
+function Contatti({ children }) {
+  // Il titolo dei contatti cresce e "Parliamone" arriva da destra mentre scorri.
+  const ref = useScrollScene((root, gsap) => {
+    const scroll = { trigger: root, start: "top 90%", end: "top 30%", scrub: 0.8 };
+    gsap.fromTo(root.querySelector("h2"), { scale: 0.86, transformOrigin: "left bottom" }, { scale: 1, ease: "none", scrollTrigger: scroll });
+    gsap.fromTo(root.querySelector(".slide-in"), { xPercent: 35 }, { xPercent: 0, ease: "none", scrollTrigger: scroll });
+  });
+  return <section ref={ref} id="contatti" className="py-20 md:py-32 overflow-hidden">{children}</section>;
 }
 
 const socials = [
@@ -62,17 +83,19 @@ export default function App() {
           <Technologie />
         </section>
 
-        <section id="contatti" className="py-20 md:py-32">
+        <Contatti>
           <ScrollReveal>
             <div className="flex items-center gap-4 border-t border-line pt-5">
               <span className="label text-signal!">04</span>
               <span className="label">Contatti</span>
             </div>
-            <h2 data-cursor="Scrivimi" className="mt-10 text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-semibold tracking-[-0.045em] leading-[0.95]">
+            <h2 data-cursor="Scrivimi" className="mt-10 text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-semibold tracking-[-0.02em] leading-[1.02]">
               Hai un progetto?
               <br />
-              <span className="text-steel">Parliamone</span>
-              <span className="text-signal">.</span>
+              <span className="slide-in inline-block">
+                <span className="text-steel">Parliamone</span>
+                <span className="text-signal">.</span>
+              </span>
             </h2>
           </ScrollReveal>
 
@@ -90,7 +113,7 @@ export default function App() {
               </p>
             </div>
           </ScrollReveal>
-        </section>
+        </Contatti>
 
         <footer className="border-t border-line py-8 flex flex-col sm:flex-row justify-between items-center gap-5 text-sm text-steel">
           <p className="flex items-center gap-3">

@@ -1,11 +1,13 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/manrope";
 
 @source "./src/**/*.{js,jsx,ts,tsx}";
 
 /* Palette: nero 60%, grigio 30%, rosso 10%. */
 @theme {
-  --font-sans: "Inter Variable", -apple-system, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", -apple-system, system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Manrope Variable", system-ui, sans-serif;
   --color-ink: #0b0b0c;
   --color-steel: #8a8d93;
   --color-signal: #c8102e;
@@ -21,7 +23,6 @@ html {
 
 body {
   color: var(--color-paper);
-  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,8 +37,18 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* Titoli in Archivo, testi in Manrope. */
+h1, h2, h3,
+.font-display,
+.outline-text {
+  font-family: var(--font-display);
+  font-weight: 650;
+}
+
 /* Etichette piccole in maiuscolo: la voce "tecnica" del sito, senza gergo. */
 .label {
+  font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -461,4 +472,18 @@ html.intro-on .hero-fade {
   .hero-fade {
     animation: none;
   }
+}
+
+/* Video del progetto dentro la cornice dell'anteprima */
+.reveal-image video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Parole che si accendono mentre scorri (GSAP) */
+.fill-words .fw {
+  color: rgba(138, 141, 147, 0.35);
 }

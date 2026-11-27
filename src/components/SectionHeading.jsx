@@ -13,7 +13,7 @@ export default function SectionHeading({ index, label, title, accent }) {
       <RevealWords
         text={title}
         accent={accent}
-        className="mt-8 max-w-4xl text-4xl md:text-6xl font-semibold tracking-[-0.035em] leading-[1.05]"
+        className="mt-8 max-w-4xl text-4xl md:text-6xl font-semibold tracking-[-0.015em] leading-[1.05]"
       />
     </div>
   );

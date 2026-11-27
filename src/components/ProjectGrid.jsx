@@ -24,6 +24,7 @@ const apps = [
     cta: "Codice su GitHub",
     cursor: "Codice",
     image: "projects/glass-organizer.jpg",
+    video: "projects/glass-organizer.mp4",
   },
 ];
 
@@ -74,7 +75,11 @@ function Project({ project, index, number }) {
       >
         <div className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
           <div className="relative">
-            <RevealImage src={base + project.image} alt={`${project.title}, anteprima`} />
+            <RevealImage
+              src={base + project.image}
+              video={project.video && base + project.video}
+              alt={`${project.title}, anteprima`}
+            />
             <span className="absolute left-0 bottom-0 h-[3px] w-0 bg-signal transition-all duration-700 ease-out group-hover:w-full" aria-hidden />
           </div>
         </div>
@@ -84,7 +89,7 @@ function Project({ project, index, number }) {
             <span className="label">{project.category}</span>
             <span className="text-sm tabular-nums text-steel/70">{number}</span>
           </div>
-          <h3 className="mt-4 text-3xl md:text-5xl font-semibold tracking-[-0.03em]">{project.title}</h3>
+          <h3 className="mt-4 text-3xl md:text-5xl font-semibold tracking-[-0.01em]">{project.title}</h3>
           <p className="mt-5 text-steel text-lg leading-relaxed">{project.desc}</p>
           <p className="mt-6 text-sm text-paper/80">{project.tags.join("  /  ")}</p>
           <span className="mt-8 inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.08em]">
@@ -103,7 +108,7 @@ function Group({ letter, title, intro, children }) {
       <ScrollReveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-10 md:pb-16">
         <div className="flex items-baseline gap-5">
           <span className="text-signal text-sm font-medium tabular-nums">{letter}</span>
-          <h3 className="text-2xl md:text-4xl font-semibold tracking-[-0.03em]">{title}</h3>
+          <h3 className="text-2xl md:text-4xl font-semibold tracking-[-0.01em]">{title}</h3>
         </div>
         <p className="text-steel md:max-w-sm md:text-right">{intro}</p>
       </ScrollReveal>

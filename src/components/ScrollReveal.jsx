@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 
-/* Fa entrare il contenuto quando arriva nello schermo. */
+/* Fa entrare il contenuto ogni volta che arriva nello schermo. */
 export default function ScrollReveal({ children, as: Tag = "div", delay = 0, className = "", ...rest }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -10,10 +10,7 @@ export default function ScrollReveal({ children, as: Tag = "div", delay = 0, cla
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(node);
-        }
+        setVisible(entry.isIntersecting);
       },
       { threshold: 0.08 }
     );
