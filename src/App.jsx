@@ -6,6 +6,28 @@ import AboutSection from "./components/AboutSection";
 import ScrollReveal from "./components/ScrollReveal";
 import SectionHeading from "./components/SectionHeading";
 import Technologie from "./components/Technologie";
+import CustomCursor from "./components/CustomCursor";
+import Intro from "./components/Intro";
+
+const services = ["Siti web", "E-commerce", "Web app", "App per Mac", "Gestionali", "API e database"];
+
+function Marquee() {
+  const row = [...services, ...services];
+  return (
+    <div className="overflow-hidden border-y border-line py-6 md:py-8" aria-label={services.join(", ")}>
+      <div className="marquee" aria-hidden>
+        {[0, 1].map((copy) =>
+          row.map((service, i) => (
+            <span key={`${copy}-${i}`} className="flex items-center shrink-0">
+              <span className="outline-text text-4xl md:text-7xl font-semibold tracking-[-0.03em] px-6 md:px-10">{service}</span>
+              <span className="w-2 h-2 md:w-2.5 md:h-2.5 bg-signal shrink-0" />
+            </span>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
 
 const socials = [
   { label: "GitHub", href: "https://github.com/sabrizlt" },
@@ -17,23 +39,26 @@ const socials = [
 export default function App() {
   return (
     <div id="top" className="relative min-h-screen font-sans bg-ink">
+      <Intro />
+      <CustomCursor />
       <Navbar />
 
       <Hero />
+      <Marquee />
 
       <main className="max-w-7xl mx-auto px-5 md:px-10">
         <section id="progetti" className="py-20 md:py-32">
-          <SectionHeading index="01" label="Progetti" title="Lavori scelti, per clienti e per me." />
+          <SectionHeading index="01" label="Progetti" title="Lavori scelti, per clienti e per me" accent="." />
           <ProjectGrid />
         </section>
 
         <section id="about" className="py-20 md:py-32">
-          <SectionHeading index="02" label="Percorso" title="Dal codice alle persone, e ritorno." />
+          <SectionHeading index="02" label="Percorso" title="Dal codice alle persone, e ritorno" accent="." />
           <AboutSection />
         </section>
 
         <section id="technologie" className="py-20 md:py-32">
-          <SectionHeading index="03" label="Tecnologie" title="Gli strumenti che uso ogni giorno." />
+          <SectionHeading index="03" label="Tecnologie" title="Gli strumenti che uso ogni giorno" accent="." />
           <Technologie />
         </section>
 
@@ -43,7 +68,7 @@ export default function App() {
               <span className="label text-signal!">04</span>
               <span className="label">Contatti</span>
             </div>
-            <h2 className="mt-10 text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-semibold tracking-[-0.045em] leading-[0.95]">
+            <h2 data-cursor="Scrivimi" className="mt-10 text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-semibold tracking-[-0.045em] leading-[0.95]">
               Hai un progetto?
               <br />
               <span className="text-steel">Parliamone</span>

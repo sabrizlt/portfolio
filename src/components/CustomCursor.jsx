@@ -1,83 +1,69 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 
+/*
+ * Puntatore: un quadratino rosso preciso e un anello che lo segue con un leggero ritardo.
+ * Sui link l'anello si allarga; sui progetti diventa un cerchio rosso con la scritta del data-cursor.
+ * Su telefono e tablet resta il puntatore normale.
+ */
 export default function CustomCursor() {
-  const cursorRef = useRef(null);
-  const mousePosition = useRef({ x: 0, y: 0 });
-  const animationFrame = useRef(null);
+  const dot = useRef(null);
+  const ring = useRef(null);
+  const text = useRef(null);
 
   useEffect(() => {
-    // Disattiva completamente il cursore sui dispositivi touch/mobile
-    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
-      return;
-    }
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    document.documentElement.classList.add("has-cursor");
 
-    const moveCursor = (e) => {
-      mousePosition.current = {
-        x: e.clientX,
-        y: e.clientY,
-      };
-
-      if (!animationFrame.current) {
-        animationFrame.current = requestAnimationFrame(() => {
-          if (cursorRef.current) {
-            cursorRef.current.style.transform = `translate3d(
-              ${mousePosition.current.x}px,
-              ${mousePosition.current.y}px,
-              0
-            )`;
-          }
-
-          animationFrame.current = null;
-        });
-      }
+    let x = -100, y = -100, rx = -100, ry = -100, frame = 0;
+    const move = (e) => {
+      x = e.clientX;
+      y = e.clientY;
+      dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (!frame) frame = requestAnimationFrame(follow);
     };
+    const follow = () => {
+      rx += (x - rx) * 0.18;
+      ry += (y - ry) * 0.18;
+      ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      frame = Math.abs(x - rx) + Math.abs(y - ry) > 0.2 ? requestAnimationFrame(follow) : 0;
+    };
+    const over = (e) => {
+      const label = e.target.closest?.("[data-cursor]");
+      const link = e.target.closest?.("a, button");
+      const el = ring.current;
+      el.classList.toggle("is-label", !!label);
+      el.classList.toggle("is-link", !label && !!link);
+      text.current.textContent = label ? label.dataset.cursor : "";
+    };
+    const down = () => ring.current.classList.add("is-down");
+    const up = () => ring.current.classList.remove("is-down");
+    const leave = () => document.documentElement.classList.add("cursor-out");
+    const enter = () => document.documentElement.classList.remove("cursor-out");
 
-    window.addEventListener('mousemove', moveCursor);
-
+    window.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerover", over);
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    document.addEventListener("mouseleave", leave);
+    document.addEventListener("mouseenter", enter);
     return () => {
-      window.removeEventListener('mousemove', moveCursor);
-
-      if (animationFrame.current) {
-        cancelAnimationFrame(animationFrame.current);
-      }
+      cancelAnimationFrame(frame);
+      document.documentElement.classList.remove("has-cursor");
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerover", over);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      document.removeEventListener("mouseleave", leave);
+      document.removeEventListener("mouseenter", enter);
     };
   }, []);
 
-  // Non renderizzare il cursore su mobile/touch
-  if (
-    typeof window !== 'undefined' &&
-    window.matchMedia('(hover: none), (pointer: coarse)').matches
-  ) {
-    return null;
-  }
-
   return (
-    <div
-      ref={cursorRef}
-      className="fixed top-0 left-0 z-[9999] pointer-events-none"
-      style={{
-        margin: 0,
-        padding: 0,
-        filter: 'none',
-        boxShadow: 'none',
-        willChange: 'transform',
-      }}
-    >
-      <svg
-        width="32"
-        height="32"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M4.5 2V18.7L9.3 14.4L13.8 22L16.8 20.2L12.4 12.8L18.5 12.8L4.5 2Z"
-          fill="#10b981"
-          stroke="#000000"
-          strokeWidth="1.5"
-          strokeLinejoin="miter"
-        />
-      </svg>
+    <div className="cursor" aria-hidden>
+      <div ref={ring} className="cursor-ring">
+        <span ref={text} className="cursor-text" />
+      </div>
+      <div ref={dot} className="cursor-dot" />
     </div>
   );
 }

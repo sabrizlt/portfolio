@@ -1,18 +1,10 @@
 import React from "react";
 import ScrollReveal from "./ScrollReveal";
+import { RevealImage, Line } from "./Reveal";
 
 const base = import.meta.env.BASE_URL;
 
-const projects = [
-  {
-    title: "Scrocchia 80",
-    category: "E-commerce · Norvegia",
-    desc: "Il negozio online di un'attività norvegese che vende basi pizza, impasti pronti e prodotti artigianali, dal catalogo alla gestione degli ordini.",
-    tags: ["WordPress", "WooCommerce"],
-    link: "https://scrocchia80.no",
-    cta: "Visita il sito",
-    image: "projects/scrocchia.jpg",
-  },
+const apps = [
   {
     title: "Golden Era Barbers",
     category: "Web app su misura",
@@ -20,6 +12,7 @@ const projects = [
     tags: ["React", "Java Spring Boot", "PostgreSQL"],
     link: "https://appointment-geb.com",
     cta: "Visita il sito",
+    cursor: "Visita",
     image: "projects/appointment.jpg",
   },
   {
@@ -29,7 +22,21 @@ const projects = [
     tags: ["Swift", "SwiftUI", "macOS"],
     link: "https://github.com/sabrizlt/glass-organizer",
     cta: "Codice su GitHub",
+    cursor: "Codice",
     image: "projects/glass-organizer.jpg",
+  },
+];
+
+const wordpress = [
+  {
+    title: "Scrocchia 80",
+    category: "E-commerce · Norvegia",
+    desc: "Il negozio online di un'attività norvegese che vende basi pizza, impasti pronti e prodotti artigianali, dal catalogo alla gestione degli ordini.",
+    tags: ["WordPress", "WooCommerce"],
+    link: "https://scrocchia80.no",
+    cta: "Visita il sito",
+    cursor: "Visita",
+    image: "projects/scrocchia.jpg",
   },
   {
     title: "Love Quotes",
@@ -38,6 +45,7 @@ const projects = [
     tags: ["WordPress", "CSS su misura"],
     link: "https://love-quotes.com",
     cta: "Visita il sito",
+    cursor: "Visita",
     image: "projects/love-quotes.jpg",
   },
   {
@@ -47,36 +55,34 @@ const projects = [
     tags: ["WordPress"],
     link: "https://sakura-academy-biella.it",
     cta: "Visita il sito",
+    cursor: "Visita",
     image: "projects/sakura.jpg",
   },
 ];
 
-function Project({ project, index }) {
+function Project({ project, index, number }) {
   const flip = index % 2 === 1;
   return (
-    <ScrollReveal as="article" className="border-t border-line py-10 md:py-16">
+    <article className="pb-10 md:pb-16">
+      <Line className="mb-10 md:mb-16" />
       <a
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
+        data-cursor={project.cursor || "Apri"}
         className="group grid gap-8 md:grid-cols-12 md:gap-12 md:items-center"
       >
         <div className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
-          <div className="relative aspect-[16/10] overflow-hidden border border-line bg-white/[0.02]">
-            <img
-              src={base + project.image}
-              alt={`${project.title}, anteprima`}
-              loading="lazy"
-              className="w-full h-full object-cover object-top grayscale-[35%] transition duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
-            />
+          <div className="relative">
+            <RevealImage src={base + project.image} alt={`${project.title}, anteprima`} />
             <span className="absolute left-0 bottom-0 h-[3px] w-0 bg-signal transition-all duration-700 ease-out group-hover:w-full" aria-hidden />
           </div>
         </div>
 
-        <div className={`md:col-span-5 ${flip ? "md:order-1" : ""}`}>
+        <ScrollReveal delay={150} className={`md:col-span-5 ${flip ? "md:order-1" : ""}`}>
           <div className="flex items-baseline justify-between gap-4">
             <span className="label">{project.category}</span>
-            <span className="text-sm tabular-nums text-steel/70">{String(index + 1).padStart(2, "0")}</span>
+            <span className="text-sm tabular-nums text-steel/70">{number}</span>
           </div>
           <h3 className="mt-4 text-3xl md:text-5xl font-semibold tracking-[-0.03em]">{project.title}</h3>
           <p className="mt-5 text-steel text-lg leading-relaxed">{project.desc}</p>
@@ -85,31 +91,56 @@ function Project({ project, index }) {
             <span className="link-line pb-1">{project.cta}</span>
             <span className="text-signal transition-transform duration-300 group-hover:translate-x-1" aria-hidden>↗</span>
           </span>
-        </div>
+        </ScrollReveal>
       </a>
-    </ScrollReveal>
+    </article>
+  );
+}
+
+function Group({ letter, title, intro, children }) {
+  return (
+    <div className="mt-6 md:mt-10 first:mt-0">
+      <ScrollReveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-10 md:pb-16">
+        <div className="flex items-baseline gap-5">
+          <span className="text-signal text-sm font-medium tabular-nums">{letter}</span>
+          <h3 className="text-2xl md:text-4xl font-semibold tracking-[-0.03em]">{title}</h3>
+        </div>
+        <p className="text-steel md:max-w-sm md:text-right">{intro}</p>
+      </ScrollReveal>
+      {children}
+    </div>
   );
 }
 
 export default function ProjectGrid() {
   return (
     <div>
-      {projects.map((project, i) => (
-        <Project key={project.title} project={project} index={i} />
-      ))}
+      <Group letter="A" title="Web app e software" intro="Applicazioni su misura: prenotazioni, gestionali e app per Mac.">
+        {apps.map((project, i) => (
+          <Project key={project.title} project={project} index={i} number={`A.${i + 1}`} />
+        ))}
+        <article className="pb-10 md:pb-16">
+          <Line className="mb-10 md:mb-14" />
+          <ScrollReveal className="grid gap-6 md:grid-cols-12 md:gap-12">
+            <div className="md:col-span-7">
+              <span className="label">Software aziendale · Codice proprietario</span>
+              <h3 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight">Applicativi interni</h3>
+            </div>
+            <div className="md:col-span-5">
+              <p className="text-steel text-lg leading-relaxed">
+                Sviluppo e manutenzione di applicativi interni: flussi di dati, API JSON e database relazionali. Il codice non è pubblico.
+              </p>
+              <p className="mt-5 text-sm text-paper/80">React  /  PHP  /  SQL</p>
+            </div>
+          </ScrollReveal>
+        </article>
+      </Group>
 
-      <ScrollReveal className="border-t border-line py-10 md:py-14 grid gap-6 md:grid-cols-12 md:gap-12">
-        <div className="md:col-span-7">
-          <span className="label">Software aziendale · Codice proprietario</span>
-          <h3 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight">Applicativi interni</h3>
-        </div>
-        <div className="md:col-span-5">
-          <p className="text-steel text-lg leading-relaxed">
-            Sviluppo e manutenzione di applicativi interni: flussi di dati, API JSON e database relazionali. Il codice non è pubblico.
-          </p>
-          <p className="mt-5 text-sm text-paper/80">React  /  PHP  /  SQL</p>
-        </div>
-      </ScrollReveal>
+      <Group letter="B" title="Siti WordPress" intro="Siti ed e-commerce per attività e creator, in Italia e all'estero.">
+        {wordpress.map((project, i) => (
+          <Project key={project.title} project={project} index={i} number={`B.${i + 1}`} />
+        ))}
+      </Group>
     </div>
   );
 }

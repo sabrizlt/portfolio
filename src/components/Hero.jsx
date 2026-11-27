@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="hero-grid absolute inset-0" aria-hidden />
 
       <div className="relative max-w-7xl mx-auto px-5 md:px-10 pt-36 md:pt-48 pb-16 md:pb-24">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="hero-fade flex flex-wrap items-center gap-x-6 gap-y-3">
           <span className="flex items-center gap-3 label text-paper!">
             <span className="pulse" aria-hidden />
             Disponibile per nuovi progetti
@@ -40,7 +40,7 @@ export default function Hero() {
           ))}
         </h1>
 
-        <div className="mt-12 md:mt-16 grid gap-10 md:grid-cols-12 md:items-end">
+        <div className="hero-fade mt-12 md:mt-16 grid gap-10 md:grid-cols-12 md:items-end" style={{ animationDelay: "550ms" }}>
           <p className="md:col-span-6 text-lg md:text-xl text-steel leading-relaxed">
             Sono Sabri, sviluppatore full-stack. Trasformo idee in prodotti concreti: siti, e-commerce, web app e app per Mac, curati nei dettagli e semplici da usare.
           </p>
@@ -52,7 +52,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <dl className="mt-20 md:mt-28 grid grid-cols-1 sm:grid-cols-3 border-t border-line">
+        <dl className="hero-fade mt-20 md:mt-28 grid grid-cols-1 sm:grid-cols-3 border-t border-line" style={{ animationDelay: "750ms" }}>
           {facts.map((fact, i) => (
             <div key={fact.label} className={`pt-6 pb-2 sm:pr-8 ${i > 0 ? "sm:pl-8 sm:border-l border-line" : ""}`}>
               <dt className="label">{fact.label}</dt>
